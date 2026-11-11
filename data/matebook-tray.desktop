@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=MateBook Tray
+GenericName=Battery protection and Fn-Lock
+Name[it]=MateBook Tray
+GenericName[it]=Protezione batteria e Fn-Lock
+Comment=Set battery charge thresholds and Fn-Lock on Huawei MateBook
+Comment[it]=Imposta le soglie di carica della batteria e il Fn-Lock sui Huawei MateBook
+Exec=matebook-tray
+Icon=matebook-tray
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=battery;charge;threshold;huawei;matebook;fnlock;batteria;
+StartupNotify=false

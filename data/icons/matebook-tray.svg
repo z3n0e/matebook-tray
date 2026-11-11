@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cbf7b"/><stop offset="1" stop-color="#2f8a51"/></linearGradient></defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#g)"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#1d5c35" stroke-opacity=".35" stroke-width="1"/>
+  <path fill="#000" fill-opacity=".18" d="M32 54.75C22 46.63 12 38.5 12 26.63C12 19.12 17.62 13.5 24.5 13.5C28.25 13.5 30.75 15.38 32 17.88C33.25 15.38 35.75 13.5 39.5 13.5C46.38 13.5 52 19.12 52 26.63C52 38.5 42 46.63 32 54.75Z"/>
+  <path fill="#fff" fill-rule="evenodd" d="M32 52.75C22 44.63 12 36.5 12 24.63C12 17.12 17.62 11.5 24.5 11.5C28.25 11.5 30.75 13.38 32 15.88C33.25 13.38 35.75 11.5 39.5 11.5C46.38 11.5 52 17.12 52 24.63C52 36.5 42 44.63 32 52.75ZM28 22.5H29V21A1.5 1.5 0 0 1 30.5 19.5H33.5A1.5 1.5 0 0 1 35 21V22.5H36A2.5 2.5 0 0 1 38.5 25V39A2.5 2.5 0 0 1 36 41.5H28A2.5 2.5 0 0 1 25.5 39V25A2.5 2.5 0 0 1 28 22.5Z"/>
+  <path fill="#ffd54a" d="M33.6 23.5 27.5 31.8h4.2l-1.4 6 6.2-8.4h-4.3z"/>
+</svg>

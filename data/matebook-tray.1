@@ -1,0 +1,53 @@
+.TH MATEBOOK-TRAY 1 "November 2026" "matebook-tray 0.1.1" "User Commands"
+.SH NAME
+matebook-tray \- tray icon for Huawei MateBook battery protection and Fn-Lock
+.SH SYNOPSIS
+.B matebook-tray
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+Shows a StatusNotifierItem tray icon to set the battery charge thresholds
+(battery protection), Fn-Lock and, where available, the keyboard backlight
+timeout of Huawei MateBook laptops, using the huawei-wmi kernel driver.
+Write access is granted by membership of the \fBhuawei-wmi\fR group;
+the program never needs root.
+.SH OPTIONS
+.TP
+.B \-\-status
+Print the current settings and exit.
+.TP
+.BI \-\-set " MODE"
+Set battery protection and exit. \fIMODE\fR is \fBoff\fR, \fBhome\fR (40\-70%),
+\fBoffice\fR (70\-90%), \fBtravel\fR (95\-100%) or \fISTART\fB\-\fIEND\fR
+with 0 <= START < END <= 100.
+.TP
+.BR \-\-fn\-lock " on|off|toggle"
+Set Fn-Lock and exit.
+.TP
+.B \-\-no\-persist
+Do not save settings to /etc/default/huawei-wmi (they will not survive a reboot).
+.TP
+.BI \-\-interval " SECONDS"
+How often to re-read the hardware while the tray runs (2\-3600, default 15).
+.TP
+.BR \-v ", " \-\-verbose
+Print diagnostic messages to standard error.
+.TP
+.BR \-h ", " \-\-help
+Show help.
+.TP
+.BR \-V ", " \-\-version
+Show the version.
+.SH FILES
+.TP
+.I /sys/devices/platform/huawei-wmi/
+Driver attributes (charge_control_thresholds, fn_lock_state, kbdlight_timeout).
+.TP
+.I /etc/default/huawei-wmi/
+Values restored at boot by huawei-wmi-reinstate.service.
+.TP
+.I ~/.config/autostart/matebook-tray.desktop
+Created by the "Start at login" menu item.
+.SH EXIT STATUS
+0 on success, 1 on failure, 2 on invalid command line.
+.SH SEE ALSO
+.BR tlp (8)

@@ -1,0 +1,22 @@
+matebook-tray (0.1.1-1) unstable; urgency=medium
+
+  * New full-size tray icons (heart + battery) matching Mint-Y/Adwaita
+    symbolic icon proportions; protection off shows a hollow heart.
+  * New application icon.
+  * Shorter custom threshold menus (start 20-95%, stop 50-100%).
+  * Tooltip shows the application icon.
+  * Quit answers the D-Bus click before exiting; exit reason is logged.
+  * Tooltip text is markup-escaped (Cinnamon showed a markup error).
+  * Binary optimised for size (-29%).
+
+ -- Simone Ricci <26119447+z3n0e@users.noreply.github.com>  Wed, 11 Nov 2026 14:00:00 +0100
+
+matebook-tray (0.1.0-1) unstable; urgency=medium
+
+  * Initial release: Rust rewrite of matebook-applet.
+  * StatusNotifierItem tray (Cinnamon XApp status applet, KDE, XFCE).
+  * Battery protection presets and custom thresholds, Fn-Lock,
+    keyboard backlight timeout (when available).
+  * No root/sudo, no probing writes, validated input, single instance.
+
+ -- Simone Ricci <26119447+z3n0e@users.noreply.github.com>  Wed, 11 Nov 2026 12:00:00 +0100

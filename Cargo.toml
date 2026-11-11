@@ -1,0 +1,49 @@
+[package]
+name = "matebook-tray"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.89"
+description = "Tray icon to control Huawei MateBook battery protection and Fn-Lock on Linux"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/z3n0e/matebook-tray"
+readme = "README.md"
+keywords = ["huawei", "matebook", "battery", "tray", "linux"]
+categories = ["hardware-support"]
+
+[dependencies]
+# StatusNotifierItem (freedesktop/KDE tray spec) over D-Bus, no GTK required.
+ksni = { version = "0.3.7", default-features = false, features = ["blocking", "async-io"] }
+# Already pulled in by ksni; used directly for org.freedesktop.Notifications.
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[profile.release]
+# I/O-bound app: optimise for size (-29% vs opt-level 3).
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# `cargo deb` (https://crates.io/crates/cargo-deb) builds a Debian package.
+[package.metadata.deb]
+maintainer = "Simone Ricci <26119447+z3n0e@users.noreply.github.com>"
+copyright = "2026 Simone Ricci and matebook-tray contributors"
+changelog = "debian/changelog"
+section = "utils"
+priority = "optional"
+depends = "$auto"
+recommends = "huawei-wmi"
+extended-description = """\
+A small StatusNotifierItem tray icon that sets the battery charge thresholds \
+(battery protection) and Fn-Lock of Huawei MateBook laptops through the \
+mainline huawei-wmi kernel driver. Works with Cinnamon (XApp status applet), \
+KDE, XFCE and other desktops implementing the StatusNotifierItem spec."""
+assets = [
+    ["target/release/matebook-tray", "usr/bin/", "755"],
+    ["data/matebook-tray.desktop", "usr/share/applications/", "644"],
+    ["data/icons/matebook-tray.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/icons/matebook-tray-symbolic.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/icons/matebook-tray-off-symbolic.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/matebook-tray.1", "usr/share/man/man1/", "644"],
+    ["README.md", "usr/share/doc/matebook-tray/", "644"],
+]
